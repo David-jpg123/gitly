@@ -61,6 +61,17 @@ Arranque en frío (sin estrellas): el feed se basa en tendencias y popularidad.
 GH_TOKEN=$(gh auth token) ./gradlew :core:test --rerun-tasks   # + prueba en vivo contra la API
 ```
 
+### Firma y publicación
+
+- Clave de release FUERA del repo: `~/.config/gitly-signing/` (`gitly-release.jks` + `keystore.properties`
+  con storeFile/storePassword/keyAlias/keyPassword). Otra ruta: `-Pgitly.signing=/ruta/keystore.properties`.
+  Sin ella, la release se firma con la clave de depuración (sirve para probar, no para publicar).
+  Certificado SHA-256 `2F:74:19:DF:…:AC:10:CD` (completo en el README). **Si se pierde la clave no se puede
+  volver a actualizar la app publicada**: guardar copia.
+- ABIs de release: arm64-v8a, armeabi-v7a, x86_64.
+- Metadatos de tienda en `fastlane/metadata/android/{en-US,es-ES}` (Izzy/F-Droid); changelog por versionCode.
+- Para F-Droid oficial faltaría compilar desde fuente `libnostr_sdk_ffi.so` (rust-nostr) y `libjnidispatch.so` (JNA).
+
 ### Inicio de sesión
 
 1. **Iniciar sesión con GitHub** (principal): abre la página de login de GitHub dentro de la app

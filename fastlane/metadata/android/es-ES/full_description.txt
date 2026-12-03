@@ -1,0 +1,18 @@
+<p>El apartado <i>Explorar</i> de GitHub no tiene un algoritmo de verdad. Gitly convierte GitHub en la red social que podría ser: un feed de repositorios elegidos para <b>ti</b>, un sitio donde compartir lo que encuentras con tus amigos y un atajo de "esto pinta bien" a "ya lo tengo instalado".</p>
+
+<p><b>Gitly no tiene servidor.</b> GitHub es el backend (tus "me gusta" son estrellas de verdad y tu red es a quién sigues), el algoritmo funciona en tu móvil y los mensajes privados viajan cifrados de extremo a extremo por relays públicos de Nostr.</p>
+
+<p><b>Funciones</b></p>
+<ul>
+<li><b>Para ti</b>: posts al estilo Instagram con las imágenes de cada README, doble toque para dar estrella y el motivo por el que se te recomienda cada repo</li>
+<li><b>Pequeñas joyas</b>: proyectos pequeños, activos y bien documentados que encajan con tus gustos</li>
+<li><b>Instalar APKs con un toque</b> desde la última release de un repositorio, eligiendo la versión adecuada para tu móvil</li>
+<li><b>Mensajes cifrados de extremo a extremo</b> y tarjetas de repos entre amigos que se siguen mutuamente</li>
+<li><b>Reposts</b> que aparecen en el feed de tus amigos</li>
+<li>Notificaciones con respuesta rápida; entrega al instante con UnifiedPush (por ejemplo ntfy) o comprobación periódica</li>
+<li>Confirmaciones de lectura, silenciar, bloquear y denunciar</li>
+<li>Perfiles con seguidores, estrellas, reposts y tus gustos; edita tu perfil de GitHub desde la app</li>
+<li>Material You con color dinámico, tema claro y oscuro, varias cuentas, inglés y español</li>
+</ul>
+
+<p>Gitly necesita una cuenta de GitHub. Solo se comunica con la API de GitHub, con relays públicos de Nostr y, si lo activas, con tu distribuidor de UnifiedPush.</p>

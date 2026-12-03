@@ -1,0 +1,3 @@
+• Signed with Gitly's own release key (if you installed 0.6, uninstall it first; export your messaging key in Settings before doing so)
+• Now also runs on 32-bit phones (armeabi-v7a)
+• Store metadata for IzzyOnDroid / F-Droid

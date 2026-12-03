@@ -16,6 +16,15 @@ val githubClientSecret: String = gitlyProps.getProperty("gitly.githubClientSecre
 val githubClientId: String = gitlyProps.getProperty("gitly.githubClientId")
     ?: providers.gradleProperty("gitly.githubClientId").orNull ?: ""
 
+// Firma de release: la clave vive FUERA del repo. Ruta por defecto ~/.config/gitly-signing/keystore.properties
+// (o la que diga la propiedad gitly.signing). Si no existe, se firma con la clave de depuración para que
+// cualquiera pueda compilar; esos APK no sirven para actualizar los publicados.
+val signingProps = Properties().apply {
+    val path = providers.gradleProperty("gitly.signing").orNull
+        ?: "${System.getProperty("user.home")}/.config/gitly-signing/keystore.properties"
+    file(path).takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+
 android {
     namespace = "com.david.gitly"
     compileSdk = 36
@@ -25,10 +34,19 @@ android {
         minSdk = 28
         targetSdk = 36
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        versionCode = 6
-        versionName = "0.6"
+        versionCode = 7
+        versionName = "0.7"
         buildConfigField("String", "GITHUB_CLIENT_ID", "\"$githubClientId\"")
         buildConfigField("String", "GITHUB_CLIENT_SECRET", "\"$githubClientSecret\"")
+    }
+
+    signingConfigs {
+        if (signingProps.getProperty("storeFile") != null) create("release") {
+            storeFile = file(signingProps.getProperty("storeFile"))
+            storePassword = signingProps.getProperty("storePassword")
+            keyAlias = signingProps.getProperty("keyAlias")
+            keyPassword = signingProps.getProperty("keyPassword")
+        }
     }
 
     buildTypes {
@@ -36,9 +54,9 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Móvil (arm64) y emulador (x86_64): la librería nativa de Nostr pesa ~10 MB por ABI.
-            ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
-            signingConfig = signingConfigs.getByName("debug")
+            // Móviles de 64 y 32 bits, y x86_64 (emulador, Chromebooks). La librería de Nostr pesa ~6-8 MB por ABI.
+            ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 

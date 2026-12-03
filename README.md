@@ -105,6 +105,16 @@ Public reposts are opt-in (Settings → Privacy → *Who sees my reposts*).
 Grab the APK from [Releases](../../releases) — or, fittingly, open this repository in Gitly and tap **Install**.
 Android 9 or newer.
 
+Release APKs are signed with this certificate (SHA-256), so you can verify them with
+[AppVerifier](https://github.com/soupslurpr/AppVerifier) or Obtainium:
+
+```
+2F:74:19:DF:E3:76:F5:79:D0:02:F7:72:32:A0:5A:8E:00:58:3E:29:D1:60:6E:18:9E:CE:93:1D:30:AC:10:CD
+```
+
+> Coming from 0.6? It was signed with a development key: uninstall it first (export your messaging key in
+> Settings → Messages beforehand if you use DMs).
+
 ## Build
 
 Requirements: JDK 17+, Android SDK (API 36).
