@@ -2,6 +2,8 @@
   <img src="docs/icon.png" width="96" alt="Gitly icon">
 </p>
 
+[![Get it on Orion Store](https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/orion-badge.png)](https://rookieenough.github.io/Orion-Data/app/?id=gitly)
+
 <h1 align="center">Gitly</h1>
 
 <p align="center">
