@@ -4,7 +4,7 @@
 
 <h1 align="center">Gitly</h1>
 
-
+[![Get it on Orion Store](https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/orion-badge.png)](https://rookieenough.github.io/Orion-Data/app/?id=gitly)
 
 <p align="center">
   <b>Discover GitHub like a social network.</b><br>
