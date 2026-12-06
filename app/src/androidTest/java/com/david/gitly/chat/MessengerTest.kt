@@ -214,4 +214,17 @@ class MessengerTest {
         assertTrue("bob recuerda que ya lo confirmó", (bob.store.data.receiptSent["alice-test"] ?: 0) >= sent.ts)
         assertTrue("la confirmación no aparece como mensaje", alice.store.data.threads["bob-test"].orEmpty().all { it.text.isNotEmpty() || it.repo != null })
     }
+
+    @Test fun directoryListAndUnlist() = runBlocking {
+        assertTrue("alice debe poder publicar su entrada", alice.setListed(true))
+        var dir = emptyMap<String, String>()
+        for (i in 0 until 8) { dir = bob.fetchDirectory(); if ("alice-test" in dir) break; delay(1_500) }
+        assertEquals("bob ve a alice con su clave", alice.pubkeyHex?.lowercase(), dir["alice-test"])
+
+        delay(1_100) // created_at va en segundos: la retirada tiene que ser más nueva
+        assertTrue(alice.setListed(false))
+        var gone = false
+        for (i in 0 until 8) { if ("alice-test" !in bob.fetchDirectory()) { gone = true; break }; delay(1_500) }
+        assertTrue("tras retirarse ya no aparece", gone)
+    }
 }

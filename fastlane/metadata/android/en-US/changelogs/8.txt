@@ -1,0 +1,3 @@
+• Sign in with GitHub (in the browser or with a code), no token needed
+• Discover: find other Gitly users ranked by shared taste, stars in common and people you both follow. Showing up is opt-in (Settings → Privacy)
+• Support Gitly with Bitcoin Lightning from Settings

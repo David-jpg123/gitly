@@ -22,6 +22,8 @@ data class Privacy(
     val repostsVisibleTo: Audience = Audience.EVERYONE,
     val readReceipts: Boolean = true,
     val shareActivity: Boolean = true,
+    /** aparecer en Descubrir para otros usuarios de Gitly (publica solo el login, firmado) */
+    val discoverable: Boolean = false,
 )
 
 @Serializable

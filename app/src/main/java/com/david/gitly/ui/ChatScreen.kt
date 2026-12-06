@@ -114,9 +114,14 @@ fun FriendsScreen(vm: AppViewModel, open: (Route) -> Unit) {
                     if (vm.unreadTotal > 0) { Spacer(Modifier.width(6.dp)); Badge { Text("${vm.unreadTotal}") } }
                 }
             })
-            Tab(tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.friends_activity)) })
+            Tab(tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.friends_discover)) })
+            Tab(tab == 2, onClick = { tab = 2 }, text = { Text(stringResource(R.string.friends_activity)) })
         }
-        if (tab == 0) ChatsPane(vm, open) else ActivityPane(vm, open)
+        when (tab) {
+            0 -> ChatsPane(vm, open)
+            1 -> DiscoverPane(vm, open)
+            else -> ActivityPane(vm, open)
+        }
     }
 }
 

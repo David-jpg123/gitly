@@ -9,6 +9,7 @@
 <li><b>One-tap APK installs</b> from a repository's latest release, picking the right build for your device</li>
 <li><b>End-to-end encrypted messages</b> and shared repo cards between mutual follows</li>
 <li><b>Reposts</b> that show up in your friends' feeds</li>
+<li><b>Discover people</b>: other Gitly users ranked by shared taste, stars and follows (opt-in)</li>
 <li>Notifications with inline reply; instant delivery with UnifiedPush (e.g. ntfy) or a periodic check</li>
 <li>Read receipts, mute, block and report</li>
 <li>Profiles with followers, stars, reposts and your taste; edit your GitHub profile in the app</li>

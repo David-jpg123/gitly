@@ -33,6 +33,9 @@ import com.david.gitly.core.GhRepo
 import com.david.gitly.core.GhUser
 import com.david.gitly.core.GitHub
 import com.david.gitly.core.GitHubException
+import com.david.gitly.core.PeopleRanker
+import com.david.gitly.core.PersonData
+import com.david.gitly.core.PersonMatch
 import com.david.gitly.core.Profile
 import com.david.gitly.core.ReadmePreview
 import com.david.gitly.core.Scored
@@ -185,6 +188,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         gh = g
         me = user
         feed = emptyList(); profile = null; starred = emptyList(); starredSet = emptySet()
+        discover = null; discoverAt = 0L; listedRefreshed = false
         gems = emptyList(); exploreResults = emptyList(); exploreTitle = null; activity = emptyList()
         impressedThisSession.clear()
         pendingFeed = null
@@ -621,6 +625,89 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             } finally {
                 mutualsLoading = false
             }
+        }
+    }
+
+    // ---- Descubrir personas ---------------------------------------------------------------------
+
+    /** null = sin cargar todavía. */
+    var discover by mutableStateOf<List<PersonMatch>?>(null); private set
+    var discoverLoading by mutableStateOf(false); private set
+    /** cuántas entradas del directorio se están comprobando (para el progreso) */
+    var discoverChecking by mutableStateOf(0); private set
+    private var discoverAt = 0L
+    private var listedRefreshed = false
+
+    /**
+     * Otros usuarios de Gitly que se han apuntado al directorio, comprobados contra su gist y
+     * ordenados por compatibilidad contigo. Caché de 30 min.
+     */
+    fun loadDiscover(force: Boolean = false) {
+        val m = messenger ?: return
+        val me = account?.login ?: return
+        if (discoverLoading) return
+        if (!force && discover != null && System.currentTimeMillis() - discoverAt < 30 * 60_000) return
+        discoverLoading = true
+        viewModelScope.launch {
+            try {
+                // Mantener viva la entrada propia (los relays pueden olvidar eventos viejos).
+                if (settings.privacy.discoverable && m.enabled && !listedRefreshed) {
+                    launch { listedRefreshed = runCatching { m.setListed(true) }.getOrDefault(false) }
+                }
+                val myFollowingD = async { gh.following(me).map { it.login.lowercase() }.toSet() }
+                val myFollowersD = async { gh.followers(me).map { it.login.lowercase() }.toSet() }
+                val dir = m.fetchDirectory()
+                    .filterKeys { !it.equals(me, true) && !chats.isBlocked(it) }
+                    .entries.take(60)
+                discoverChecking = dir.size
+                val myFollowing = myFollowingD.await()
+                val myFollowers = myFollowersD.await()
+                val myProfile = profile ?: Profile.build(starred.map { Signal(it.repo, 1.0, Instant.now()) })
+                val myStars = starredSet.ifEmpty { starred.map { it.repo.fullName.lowercase() }.toSet() }
+                val sem = Semaphore(6)
+                val people = dir.map { (login, pub) ->
+                    async {
+                        sem.withPermit {
+                            // Solo cuenta si su gist dice la misma clave: nadie puede apuntar a otro.
+                            if (m.resolve(login)?.equals(pub, true) != true) return@withPermit null
+                            runCatching {
+                                val stars = async { gh.userStarred(login, perPage = 100) }
+                                val follows = async { gh.following(login).map { it.login.lowercase() }.toSet() }
+                                PersonData(login, "", stars.await(), follows.await(),
+                                    followsMe = login in myFollowers, iFollow = login in myFollowing)
+                            }.getOrNull()
+                        }.also { discoverChecking = (discoverChecking - 1).coerceAtLeast(0) }
+                    }
+                }.mapNotNull { it.await() }
+                discover = PeopleRanker.rank(myProfile, myStars, myFollowing, people)
+                discoverAt = System.currentTimeMillis()
+            } catch (e: Exception) {
+                if (discover == null) discover = emptyList()
+                message = UiText.Raw(e.message ?: e.toString())
+            } finally {
+                discoverLoading = false
+                discoverChecking = 0
+            }
+        }
+    }
+
+    /** Aparecer o no en Descubrir. Necesita los mensajes activados (la entrada va firmada con esa clave). */
+    fun setDiscoverable(on: Boolean) {
+        val m = messenger ?: return
+        if (on && !m.enabled) { say(R.string.discover_needs_messaging); return }
+        updateSettings { it.copy(privacy = it.privacy.copy(discoverable = on)) }
+        viewModelScope.launch {
+            val ok = runCatching { m.setListed(on) }.getOrDefault(false)
+            listedRefreshed = ok && on
+            if (!ok && m.enabled) say(R.string.discover_publish_failed)
+            else if (ok) say(if (on) R.string.discover_listed_on else R.string.discover_listed_off)
+        }
+    }
+
+    fun followFromDiscover(login: String) {
+        viewModelScope.launch {
+            val now = setFollow(login, true)
+            discover = discover?.map { if (it.login == login) it.copy(iFollow = now) else it }
         }
     }
 

@@ -297,4 +297,44 @@
     <string name="msg_unmuted">%1$s ya no está silenciado</string>
     <string name="msg_reposts_muted">Ya no verás los reposts de %1$s</string>
     <string name="msg_reposts_unmuted">Vuelves a ver los reposts de %1$s</string>
+
+    <!-- Descubrir -->
+    <string name="friends_discover">Descubrir</string>
+    <string name="discover_people_title">Gente de Gitly afín a ti</string>
+    <string name="discover_join_title">Aparece en Descubrir</string>
+    <string name="discover_join_text">Otros usuarios de Gitly podrán encontrarte según lo que os gusta. Solo se publica tu usuario de GitHub, firmado con tu clave; puedes quitarte cuando quieras en Ajustes → Privacidad.</string>
+    <string name="discover_join_btn">Aparecer</string>
+    <string name="discover_needs_messaging">Para aparecer hace falta activar los mensajes (la entrada va firmada con esa clave).</string>
+    <string name="discover_publish_failed">No se pudo publicar en los relays. Inténtalo más tarde.</string>
+    <string name="discover_listed_on">Ya apareces en Descubrir</string>
+    <string name="discover_listed_off">Ya no apareces en Descubrir</string>
+    <string name="discover_empty">Todavía no hay nadie más en Descubrir. ¡Invita a tus amigos a Gitly!</string>
+    <string name="discover_invite">Invitar</string>
+    <string name="discover_invite_text">Estoy usando Gitly para descubrir repos y gente de GitHub con gustos parecidos: https://github.com/David-jpg123/gitly</string>
+    <string name="discover_follows_you">Te sigue</string>
+    <string name="discover_follow_back">Seguir también</string>
+    <string name="discover_message">Mensaje</string>
+    <string name="discover_match">%1$d %%</string>
+    <string name="discover_shared_taste">Os gusta: %1$s</string>
+    <plurals name="discover_common_stars">
+        <item quantity="one">%d estrella en común</item>
+        <item quantity="other">%d estrellas en común</item>
+    </plurals>
+    <plurals name="discover_common_following">
+        <item quantity="one">Seguís a %d persona en común</item>
+        <item quantity="other">Seguís a %d personas en común</item>
+    </plurals>
+    <plurals name="discover_checking">
+        <item quantity="one">Comprobando %d perfil…</item>
+        <item quantity="other">Comprobando %d perfiles…</item>
+    </plurals>
+    <string name="privacy_discoverable">Aparecer en Descubrir</string>
+    <string name="privacy_discoverable_desc">Otros usuarios de Gitly pueden encontrarte por afinidad de gustos</string>
+
+    <!-- Donaciones -->
+    <string name="settings_support">Apoyar Gitly</string>
+    <string name="support_text">Gitly es gratis, sin anuncios ni rastreo, y lo seguirá siendo. Si te gusta, puedes invitarme a un café 💙</string>
+    <string name="support_copy">Copiar</string>
+    <string name="support_qr">Código QR</string>
+    <string name="support_copied">Dirección de %1$s copiada</string>
 </resources>

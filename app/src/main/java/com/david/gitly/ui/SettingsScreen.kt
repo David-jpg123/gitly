@@ -27,6 +27,7 @@ import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.Repeat
 import androidx.compose.material.icons.outlined.ThumbDown
+import androidx.compose.material.icons.outlined.TravelExplore
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Block
@@ -206,6 +207,8 @@ fun SettingsScreen(vm: AppViewModel, open: (Route) -> Unit, onBack: () -> Unit, 
             item {
                 SwitchItem(Icons.Outlined.Visibility, stringResource(R.string.privacy_activity), stringResource(R.string.privacy_activity_desc),
                     s.privacy.shareActivity) { c -> vm.updateSettings { it.copy(privacy = it.privacy.copy(shareActivity = c)) } }
+                SwitchItem(Icons.Outlined.TravelExplore, stringResource(R.string.privacy_discoverable), stringResource(R.string.privacy_discoverable_desc),
+                    s.privacy.discoverable) { c -> vm.setDiscoverable(c) }
             }
 
             // ---- Algoritmo
@@ -215,6 +218,12 @@ fun SettingsScreen(vm: AppViewModel, open: (Route) -> Unit, onBack: () -> Unit, 
                     stringResource(R.string.dislikes_count, acc?.hidden?.size ?: 0)) { vm.resetDislikes() }
             }
             item { IconItem(Icons.Outlined.History, stringResource(R.string.reset_history), stringResource(R.string.reset_history_desc)) { vm.resetHistory() } }
+
+            // ---- Apoyar Gitly (solo si hay alguna dirección configurada)
+            if (cryptoMethods().isNotEmpty()) {
+                item { SectionTitle(R.string.settings_support) }
+                item { SupportSection() }
+            }
 
             // ---- Sesión
             item { SectionTitle(R.string.settings_session) }

@@ -47,10 +47,14 @@ private const val PUSH_KIND: UShort = 20716u
 private const val RECEIPT_KIND: UShort = 20717u
 /** Repost de Gitly: evento reemplazable (uno por repo y autor, "d" = owner/repo). */
 private const val REPOST_KIND: UShort = 31616u
+/** Entrada en el directorio de Descubrir: reemplazable, "d" = gitly-directory, ["gitly", login]. Opcional. */
+private const val DIRECTORY_KIND: UShort = 31617u
+private const val DIRECTORY_D = "gitly-directory"
 
 /** A quién llega un repost. */
 enum class RepostScope { PUBLIC, FRIENDS, ONLY_ME }
 const val BINDING_FILE = "gitly.json"
+private val LOGIN = Regex("[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})")
 
 val RELAYS = listOf("wss://relay.damus.io", "wss://nos.lol", "wss://relay.primal.net", "wss://relay.0xchat.com")
 
@@ -455,6 +459,53 @@ class Messenger(context: Context, val login: String, private val gh: GitHub) {
             n++
         }
         n
+    }
+
+    // ---- Directorio (Descubrir) ---------------------------------------------------------------
+
+    /**
+     * Aparece (o deja de aparecer) en Descubrir. Solo publica tu login de GitHub firmado con tu clave;
+     * quien lo lea lo comprueba contra tu gist. Devuelve true si algún relay lo aceptó.
+     */
+    suspend fun setListed(on: Boolean): Boolean = withContext(Dispatchers.IO) {
+        val k = keys ?: return@withContext false
+        val tags = buildList {
+            add(Tag.identifier(DIRECTORY_D))
+            add(Tag.parse(listOf("gitly", login)))
+            if (!on) add(Tag.parse(listOf("deleted", "1")))
+        }
+        val ev = EventBuilder(Kind(DIRECTORY_KIND), "").tags(tags).finalize(KeysSigner(k))
+        val c = client(); awaitRelay(c)
+        val live = connected(c)
+        val out = runCatching {
+            c.sendEvent(ev, target = if (live.isEmpty()) SendEventTarget.broadcast() else SendEventTarget.to(live), okTimeout = Duration.ofSeconds(6))
+        }.getOrNull()
+        out != null && out.success.isNotEmpty()
+    }
+
+    /**
+     * Quién aparece en el directorio: login → clave, la entrada más reciente de cada clave y sin las
+     * retiradas. Sin verificar todavía: el login lo dice el propio evento; hay que cruzarlo con su gist.
+     */
+    suspend fun fetchDirectory(limit: Int = 300): Map<String, String> = withContext(Dispatchers.IO) {
+        val c = client(); awaitRelay(c)
+        if (connected(c).isEmpty()) return@withContext emptyMap()
+        val filter = Filter().kind(Kind(DIRECTORY_KIND)).identifier(DIRECTORY_D).limit(limit.toULong())
+        val events = runCatching { c.fetchEvents(ReqTarget.auto(listOf(filter)), Duration.ofSeconds(10)) }.getOrNull()
+            ?: return@withContext emptyMap()
+        val latest = HashMap<String, Triple<Long, String, Boolean>>() // clave → (ts, login, retirado)
+        for (ev in events) {
+            if (!ev.verify()) continue
+            val tags = ev.tags().map { it.toVec() }
+            val who = tags.firstOrNull { it.firstOrNull() == "gitly" }?.getOrNull(1)?.takeIf { LOGIN.matches(it) } ?: continue
+            val pub = ev.author().toHex().lowercase()
+            val ts = ev.createdAt().asSecs().toLong()
+            if ((latest[pub]?.first ?: -1) >= ts) continue
+            latest[pub] = Triple(ts, who, tags.any { it.firstOrNull() == "deleted" })
+        }
+        latest.entries.filter { !it.value.third }
+            .sortedByDescending { it.value.first }
+            .associate { it.value.second.lowercase() to it.key }
     }
 
     // ---- Recibir ------------------------------------------------------------------------------

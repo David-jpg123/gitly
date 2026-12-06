@@ -1,0 +1,3 @@
+• Inicia sesión con GitHub (en el navegador o con un código), sin token
+• Descubrir: encuentra a otros usuarios de Gitly ordenados por afinidad de gustos, estrellas en común y gente que seguís los dos. Aparecer es opcional (Ajustes → Privacidad)
+• Apoya Gitly con Bitcoin Lightning desde Ajustes

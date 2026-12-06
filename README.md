@@ -62,6 +62,9 @@ build for your device's ABI. Links to `github.com/owner/repo` can be opened dire
 - Notifications with inline **Reply** and **Mark as read**; instant delivery through
   [UnifiedPush](https://unifiedpush.org) (e.g. ntfy) or a 15-minute background check.
 - Read receipts ("Seen"), mute, hide reposts, block (optionally on GitHub too) and report.
+- **Discover people**: other Gitly users ranked by how compatible you are — shared taste (their stars'
+  profile vs yours), stars in common and people you both follow. Showing up is opt-in: only your
+  GitHub username is published, signed with your messaging key and checked against your gist.
 
 <p align="center"><img src="docs/screenshots/notification.png" width="420" alt="Message notification with inline reply"></p>
 <p align="center"><sub>The conversation with @octocat in the screenshots is demo data.</sub></p>
@@ -98,6 +101,7 @@ Everything is computed on-device from the GitHub REST API.
 | Recommendation profile | Only on your phone |
 | Messaging key | Generated on your phone, encrypted with the Android Keystore. Its *public* half is published in a `gitly.json` gist so friends can verify it's really you |
 | Messages, private reposts, read receipts | End-to-end encrypted over public Nostr relays |
+| Discover directory (opt-in) | Your GitHub username, signed with your messaging key, on public Nostr relays |
 | Push "doorbell" URL | Shared only with mutual follows, encrypted; the message itself never goes through it |
 
 Public reposts are opt-in (Settings → Privacy → *Who sees my reposts*).
@@ -159,6 +163,24 @@ Detailed implementation notes (in Spanish): [`docs/DEVELOPMENT.es.md`](docs/DEVE
 - Comments and replies to reposts
 - Encrypted chat history backup
 - "Update" button when an installed app has a newer release
+
+## Support
+
+Gitly is free, with no ads, no tracking and no paid tiers — and it always will be. If you enjoy it, you can
+buy me a coffee (also from inside the app: Settings → Support Gitly):
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/donate-lightning.png" width="160" alt="Lightning QR code"></td>
+    <td>
+      <b>⚡ Bitcoin Lightning</b><br>
+      <code>markedphrase145@walletofsatoshi.com</code><br>
+      <sub>Any Lightning wallet works (Phoenix, Wallet of Satoshi, Breez…). Nostr zaps welcome.</sub>
+    </td>
+  </tr>
+</table>
+
+Thank you! 💙
 
 ## License
 

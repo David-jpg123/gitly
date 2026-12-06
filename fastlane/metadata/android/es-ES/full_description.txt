@@ -9,6 +9,7 @@
 <li><b>Instalar APKs con un toque</b> desde la última release de un repositorio, eligiendo la versión adecuada para tu móvil</li>
 <li><b>Mensajes cifrados de extremo a extremo</b> y tarjetas de repos entre amigos que se siguen mutuamente</li>
 <li><b>Reposts</b> que aparecen en el feed de tus amigos</li>
+<li><b>Descubrir personas</b>: otros usuarios de Gitly ordenados por afinidad de gustos, estrellas y seguidos (opcional)</li>
 <li>Notificaciones con respuesta rápida; entrega al instante con UnifiedPush (por ejemplo ntfy) o comprobación periódica</li>
 <li>Confirmaciones de lectura, silenciar, bloquear y denunciar</li>
 <li>Perfiles con seguidores, estrellas, reposts y tus gustos; edita tu perfil de GitHub desde la app</li>
